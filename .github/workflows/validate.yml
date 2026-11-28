@@ -1,0 +1,36 @@
+name: Validate simulator
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Generate synthetic events
+        run: .\scripts\Generate-Events.ps1
+      - name: Build app search
+        run: .\scripts\Build-App.ps1
+      - name: Validate fixtures and reference logic
+        run: .\scripts\Test-Lab.ps1
+      - name: Package Splunk app
+        run: tar -czf keylogger_sim.tar.gz -C splunk-app keylogger_sim
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keylogger-simulator-lab
+          path: |
+            data/
+            detections/
+            docs/
+            keylogger_sim.tar.gz
+          retention-days: 14

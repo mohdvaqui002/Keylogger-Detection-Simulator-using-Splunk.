@@ -1,0 +1,10 @@
+<dashboard version="1.1" theme="dark">
+  <label>Keylogger Detection Simulator</label>
+  <description>Synthetic training events only. Matches indicate a pattern, not proven keylogging. Time range: all time.</description>
+  <row>
+    <panel><title>Unique simulated events</title><single><search><query>index=keylogger_lab sourcetype=keylogger:sim | dedup run_id event_id | stats count</query><earliest>0</earliest><latest>now</latest></search></single></panel>
+    <panel><title>Activity by scenario</title><chart><search><query>index=keylogger_lab sourcetype=keylogger:sim | dedup run_id event_id | chart count over scenario by event_type</query><earliest>0</earliest><latest>now</latest></search><option name="charting.chart">column</option></chart></panel>
+  </row>
+  <row><panel><title>KD-001 candidates: investigate both malicious and benign explanations</title><table><search><query>| savedsearch "KD-001 Synthetic behavior correlation"</query><earliest>0</earliest><latest>now</latest></search></table></panel></row>
+  <row><panel><title>Event evidence</title><table><search><query>index=keylogger_lab sourcetype=keylogger:sim | dedup run_id event_id | table _time scenario lab_host process_guid process_name event_type file_path destination_ip | sort 0 _time</query><earliest>0</earliest><latest>now</latest></search></table></panel></row>
+</dashboard>
