@@ -8,11 +8,11 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
       run:
-        shell: powershell
+        shell: pwsh
     steps:
       - uses: actions/checkout@v4
         with:
